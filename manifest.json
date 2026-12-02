@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Subtitle Word Lookup (SVT Play)",
+  "version": "0.1.0",
+  "description": "Pause SVT Play, click a word in the subtitle, and see its meaning from Folkets lexikon and Wiktionary.",
+  "host_permissions": [
+    "https://folkets-lexikon.csc.kth.se/*",
+    "https://en.wiktionary.org/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.svtplay.se/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
